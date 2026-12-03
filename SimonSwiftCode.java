@@ -23,11 +23,6 @@ public class SimonSwiftCode {
 		
 		System.out.println("SwiftBot connected!");
 		
-		//for ( i = 0; i < COLOURS.length; i++) {
-			//System.out.println("Testing colour: " + COLOURS[i]);
-			//blinkColour(i);
-		//}
-		
 		Scanner scanner = new Scanner(System.in);
 		List<Integer> sequence = new ArrayList<>();
 		Random random = new Random();
@@ -104,15 +99,15 @@ public class SimonSwiftCode {
 			}
 	}
 	
+	// Code for the Celebration Dive function
 	public static void celebrationDive(int score, Random random) {
 			int speed = calculateCelebrationSpeed(score);
 			System.out.println("\nCelebration Dive! Speed: " + speed);
 			
 			blinkAllColoursRandomly(random);
 			
-			double cmPerSpeedMs = 0.0005;
-			int armDurationMs = (int) Math.round(30.0 / (cmPerSpeedMs * speed));
-			int turnDurationMs = 450;
+			int armDurationMs = getArmDurationMs(speed);
+			int turnDurationMs = 650;
 			
 			try {
 					swiftBot.move(speed,speed, armDurationMs);
@@ -218,6 +213,21 @@ public class SimonSwiftCode {
 			} else {
 					return score * 10;
 			}
+	}
+	
+	public static int getArmDurationMs(int speed) {
+		int msAt50 = 1200;
+		int msAt100 = 700;
+		
+		if (speed <= 50) {
+				return msAt50;
+		}
+		if (speed >= 100) {
+				return msAt100;
+		}
+		
+		double ratio = (speed - 50.0) / (100.0 - 50.0);
+		return (int) Math.round(msAt50 + ratio * (msAt100 - msAt50));
 	}
 }
 
